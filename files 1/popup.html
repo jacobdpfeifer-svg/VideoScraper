@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caption OCR</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      background: #0a0a0a;
+      color: #e0e0e0;
+    }
+
+    header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #222;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    header .pill {
+      font-size: 10px;
+      font-weight: 500;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 99px;
+      padding: 2px 7px;
+      color: #888;
+    }
+
+    .body { padding: 14px 16px; }
+
+    #status {
+      font-size: 12px;
+      color: #666;
+      min-height: 18px;
+      margin-bottom: 12px;
+    }
+
+    #status.running { color: #58a6ff; }
+    #status.error   { color: #f85149; }
+    #status.done    { color: #3fb950; }
+
+    button#startBtn {
+      width: 100%;
+      padding: 9px 0;
+      background: #238636;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button#startBtn:hover  { background: #2ea043; }
+    button#startBtn:active { background: #1a6128; }
+    button#startBtn:disabled {
+      background: #1a1a1a;
+      color: #444;
+      cursor: not-allowed;
+    }
+
+    #output {
+      margin-top: 14px;
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 6px;
+      padding: 10px 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    #output.visible { display: block; }
+
+    .cue {
+      display: flex;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid #1a1a1a;
+      line-height: 1.45;
+    }
+
+    .cue:last-child { border-bottom: none; }
+
+    .cue .ts {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: #444;
+      font-variant-numeric: tabular-nums;
+      padding-top: 1px;
+      min-width: 38px;
+    }
+
+    .cue .txt { color: #ccc; word-break: break-word; }
+
+    #copyBtn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 7px 0;
+      background: transparent;
+      color: #58a6ff;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      transition: background 0.15s;
+    }
+
+    #copyBtn.visible  { display: block; }
+    #copyBtn:hover    { background: #161b22; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Caption OCR</h1>
+    <span class="pill">on-device</span>
+  </header>
+
+  <div class="body">
+    <div id="status">Open a Reel, then click Extract.</div>
+    <button id="startBtn">Extract Captions</button>
+    <div id="output"></div>
+    <button id="copyBtn">Copy as plain text</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

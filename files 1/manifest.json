@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Video Editor — Caption OCR",
+  "version": "0.1.0",
+  "description": "Extract burned-in captions from Instagram reels using on-device OCR.",
+  "permissions": ["scripting", "activeTab", "storage"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extract Captions"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ocr.js", "lexicon.js"],
+      "matches": ["https://www.instagram.com/*"]
+    }
+  ]
+}

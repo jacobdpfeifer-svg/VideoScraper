@@ -1,0 +1,9 @@
+{
+  "name": "video-editor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Glyph-atlas OCR for burned-in video captions",
+  "dependencies": {
+    "canvas": "^3.2.3"
+  }
+}
